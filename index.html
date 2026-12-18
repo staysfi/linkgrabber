@@ -21,7 +21,7 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -43,7 +43,7 @@
     }
     .nav-links a:hover { color: var(--primary); }
 
-    .hero { text-align: center; padding: 72px 0 56px; }
+    .hero { text-align: center; padding: 68px 0 52px; }
     .badge {
       display: inline-block;
       background: #dbeafe;
@@ -60,19 +60,26 @@
       display: inline-block;
       background: var(--primary);
       color: #fff;
-      padding: 14px 28px;
+      padding: 13px 24px;
       border-radius: 8px;
       font-weight: 600;
       text-decoration: none;
-      font-size: 16px;
+      font-size: 15px;
+      transition: background 0.15s;
     }
     .btn:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .btn-outline:hover { background: #dbeafe; }
 
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
-      padding: 32px 0 64px;
+      padding: 24px 0 60px;
     }
     .card {
       background: var(--surface);
@@ -84,24 +91,39 @@
     .card p { font-size: 14px; color: var(--muted); }
 
     .pricing { padding: 48px 0 64px; border-top: 1px solid var(--border); }
-    .section-title { text-align: center; font-size: 28px; margin-bottom: 36px; }
+    .section-title { text-align: center; font-size: 28px; margin-bottom: 10px; }
+    .section-subtitle { text-align: center; font-size: 15px; color: var(--muted); margin-bottom: 36px; }
     .plans {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      max-width: 720px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      align-items: stretch;
     }
     .plan {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 32px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
     }
-    .plan.featured { border: 2px solid var(--primary); }
+    .plan.featured { border: 2px solid var(--primary); box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1); }
+    .popular-pill {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
     .price { font-size: 36px; font-weight: 800; margin: 12px 0; }
     .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
-    .plan ul { list-style: none; margin: 20px 0 28px; }
+    .plan ul { list-style: none; margin: 20px 0 28px; flex-grow: 1; }
     .plan li { font-size: 14px; margin-bottom: 10px; color: var(--muted); }
     .plan li::before { content: "✓ "; color: var(--primary); font-weight: bold; }
 
@@ -144,7 +166,7 @@
       <p>
         A fast, lightweight Chrome extension to grab links with a selection box, open them in background tabs, copy URLs, or export clean CSV tables.
       </p>
-      <a href="#pricing" class="btn">Get LinkGrabber Pro — $19</a>
+      <a href="#pricing" class="btn">Get Started — From $2.99/mo</a>
     </section>
 
     <section id="features" class="features">
@@ -164,7 +186,10 @@
 
     <section id="pricing" class="pricing">
       <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-subtitle">Start for free, upgrade anytime with an instant license key.</p>
       <div class="plans">
+        
+        <!-- Free Plan -->
         <div class="plan">
           <h3>Free</h3>
           <div class="price">$0 <span>/ forever</span></div>
@@ -175,21 +200,38 @@
             <li>Copy up to 15 URLs to clipboard</li>
             <li>Automatic duplicate removal</li>
           </ul>
-          <a href="#" class="btn" style="background: #e2e8f0; color: #0f172a; width: 100%; text-align: center;">Available on Chrome Web Store</a>
+          <a href="#" class="btn" style="background: #e2e8f0; color: #0f172a; width: 100%; text-align: center;">Chrome Web Store</a>
         </div>
 
-        <div class="plan featured">
-          <h3>Pro Lifetime</h3>
-          <div class="price">$19 <span>/ one-time payment</span></div>
-          <p style="font-size: 14px; color: var(--muted);">Unlimited power for professionals & teams.</p>
+        <!-- Monthly Plan -->
+        <div class="plan">
+          <h3>Pro Monthly</h3>
+          <div class="price">$2.99 <span>/ month</span></div>
+          <p style="font-size: 14px; color: var(--muted);">Flexible monthly access, cancel anytime.</p>
           <ul>
             <li>Unlimited links per selection</li>
             <li>Keyword URL & title filtering</li>
             <li>Export links & titles to CSV</li>
-            <li>Lifetime updates & up to 3 devices</li>
+            <li>Use on up to 3 devices</li>
           </ul>
-          <a href="#" class="btn" style="width: 100%; text-align: center;">Buy License Key ($19)</a>
+          <a href="#pricing" class="btn btn-outline" style="width: 100%; text-align: center;">Subscribe ($2.99/mo)</a>
         </div>
+
+        <!-- Lifetime Plan -->
+        <div class="plan featured">
+          <div class="popular-pill">Best Value</div>
+          <h3>Pro Lifetime</h3>
+          <div class="price">$19 <span>/ one-time</span></div>
+          <p style="font-size: 14px; color: var(--muted);">Pay once, own all Pro features forever.</p>
+          <ul>
+            <li>Everything in Pro Monthly</li>
+            <li>No recurring subscription fees</li>
+            <li>All future MV3 updates included</li>
+            <li>Lifetime access on up to 3 devices</li>
+          </ul>
+          <a href="#pricing" class="btn" style="width: 100%; text-align: center;">Buy Lifetime Key ($19)</a>
+        </div>
+
       </div>
     </section>
   </main>
@@ -205,8 +247,8 @@
 
       <div id="terms" class="legal-block">
         <h2>Terms of Service & Delivery</h2>
-        <p>LinkGrabber MV3 Pro is delivered digitally immediately upon purchase via a unique license key displayed on the checkout confirmation screen and sent to your email address.</p>
-        <p>Each Pro license key is valid for lifetime access to Pro features on up to 3 personal browsers/devices.</p>
+        <p>LinkGrabber MV3 Pro (Monthly or Lifetime) is delivered digitally immediately upon purchase via a unique license key displayed on the checkout confirmation screen and sent to your email address.</p>
+        <p>Monthly subscriptions renew automatically every 30 days until canceled. Each license key supports activation on up to 3 personal browsers/devices.</p>
       </div>
 
       <div id="refund" class="legal-block">
