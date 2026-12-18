@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkGrabber MV3 — Bulk Link Opener & CSV Exporter for Chrome</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--primary); }
+    .nav-links a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero { text-align: center; padding: 72px 0 56px; }
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 40px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto 32px; }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .btn:hover { background: var(--primary-hover); }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 32px 0 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .pricing { padding: 48px 0 64px; border-top: 1px solid var(--border); }
+    .section-title { text-align: center; font-size: 28px; margin-bottom: 36px; }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .plan.featured { border: 2px solid var(--primary); }
+    .price { font-size: 36px; font-weight: 800; margin: 12px 0; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .plan ul { list-style: none; margin: 20px 0 28px; }
+    .plan li { font-size: 14px; margin-bottom: 10px; color: var(--muted); }
+    .plan li::before { content: "✓ "; color: var(--primary); font-weight: bold; }
+
+    .legal {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 56px 0;
+    }
+    .legal-block { margin-bottom: 32px; }
+    .legal-block h2 { font-size: 20px; margin-bottom: 10px; }
+    .legal-block p { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Link<span>Grabber</span> MV3</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#refund">Refund Policy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Manifest V3 Ready • 100% Local & Private</div>
+      <h1>Select, Open & Export Multiple Links in One Drag</h1>
+      <p>
+        A fast, lightweight Chrome extension to grab links with a selection box, open them in background tabs, copy URLs, or export clean CSV tables.
+      </p>
+      <a href="#pricing" class="btn">Get LinkGrabber Pro — $19</a>
+    </section>
+
+    <section id="features" class="features">
+      <div class="card">
+        <h3>Drag Selection Box</h3>
+        <p>Hold Option/Alt + Click (or Right-Click) and drag a box over any webpage to highlight and count links in real time.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Keyword Filtering</h3>
+        <p>Automatically include or exclude links matching specific URL paths or anchor text—ideal for recruiters and researchers.</p>
+      </div>
+      <div class="card">
+        <h3>One-Click CSV Export</h3>
+        <p>Export selected link titles and URLs directly into a clean, deduplicated CSV file without sending data to external servers.</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0 <span>/ forever</span></div>
+          <p style="font-size: 14px; color: var(--muted);">Essential link selection for everyday browsing.</p>
+          <ul>
+            <li>Selection box with live link counter</li>
+            <li>Open up to 10 links per selection</li>
+            <li>Copy up to 15 URLs to clipboard</li>
+            <li>Automatic duplicate removal</li>
+          </ul>
+          <a href="#" class="btn" style="background: #e2e8f0; color: #0f172a; width: 100%; text-align: center;">Available on Chrome Web Store</a>
+        </div>
+
+        <div class="plan featured">
+          <h3>Pro Lifetime</h3>
+          <div class="price">$19 <span>/ one-time payment</span></div>
+          <p style="font-size: 14px; color: var(--muted);">Unlimited power for professionals & teams.</p>
+          <ul>
+            <li>Unlimited links per selection</li>
+            <li>Keyword URL & title filtering</li>
+            <li>Export links & titles to CSV</li>
+            <li>Lifetime updates & up to 3 devices</li>
+          </ul>
+          <a href="#" class="btn" style="width: 100%; text-align: center;">Buy License Key ($19)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="legal">
+    <div class="container">
+      <div id="privacy" class="legal-block">
+        <h2>Privacy Policy</h2>
+        <p>Last updated: December 2026</p>
+        <p>LinkGrabber MV3 processes all webpage data locally within your browser. We do not collect, store, track, or transmit your browsing history, page contents, or personal information to any external servers.</p>
+        <p>Extension preferences and license activation status are stored locally via the Chrome Storage API. License key validation communicates solely with our payment processor (Creem.io) to verify key authenticity.</p>
+      </div>
+
+      <div id="terms" class="legal-block">
+        <h2>Terms of Service & Delivery</h2>
+        <p>LinkGrabber MV3 Pro is delivered digitally immediately upon purchase via a unique license key displayed on the checkout confirmation screen and sent to your email address.</p>
+        <p>Each Pro license key is valid for lifetime access to Pro features on up to 3 personal browsers/devices.</p>
+      </div>
+
+      <div id="refund" class="legal-block">
+        <h2>Refund Policy</h2>
+        <p>We offer a 14-day money-back guarantee. If you are not satisfied with LinkGrabber MV3 Pro or experience technical issues that we cannot resolve, contact us within 14 days of purchase at <strong>staysfi228@gmail.com</strong> for a full refund.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 LinkGrabber MV3. Support & inquiries: <a href="mailto:staysfi228@gmail.com" style="color: var(--primary);">staysfi228@gmail.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
